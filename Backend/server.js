@@ -9,12 +9,14 @@ const {pushRepo} = require("./controller/push.js")
 
 yargs(hideBin(process.argv))
 .command('init',"Initiliase a new repository",{},initRepo)
-.command("add","Add a new file in repository",(yargs)=>{
+.command("add <file>","Add a new file in repository",(yargs)=>{
     yargs.positional("file",{
         describe:"File added to staging area",
         type:"string",
     });
-},addRepo)
+},(argv)=>{
+    addRepo(argv.file)
+})
 .command("push","push a new file in repository",{},pushRepo)
 .command("pull","Pull a new file in repository",{},pullRepo)
 .command("revert <commitId>","Revert a file in repository",(yargs)=>{
