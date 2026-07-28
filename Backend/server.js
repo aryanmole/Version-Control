@@ -15,20 +15,10 @@ yargs(hideBin(process.argv))
         type:"string",
     });
 },addRepo)
-.command("push","push a new file in repository",(yargs)=>{
-    yargs.positional("file",{
-        describe:"File pushed to staging area",
-        type:"string",
-    });
-},pushRepo)
-.command("pull","Pull a new file in repository",(yargs)=>{
-    yargs.positional("file",{
-        describe:"File pulled from existing repository",
-        type:"string",
-    });
-},pullRepo)
-.command("revert","Revert a file in repository",(yargs)=>{
-    yargs.positional("file",{
+.command("push","push a new file in repository",{},pushRepo)
+.command("pull","Pull a new file in repository",{},pullRepo)
+.command("revert <commitId>","Revert a file in repository",(yargs)=>{
+    yargs.positional("commitId",{
         describe:"Revert a file from staging area",
         type:"string",
     });
