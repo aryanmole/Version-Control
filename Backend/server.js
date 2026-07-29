@@ -25,11 +25,13 @@ yargs(hideBin(process.argv))
         type:"string",
     });
 },revertRepo)
-.command("commit","File is commited in a repository",(yargs)=>{
+.command("commit <message>","File is commited in a repository",(yargs)=>{
     yargs.positional("file",{
         describe:"commit a file from staging area",
         type:"string",
     });
-},commitRepo)
+},(args)=>{
+    commitRepo(args.message)
+})
 .demandCommand(1,"You need atleast one cmd").help().argv
 
