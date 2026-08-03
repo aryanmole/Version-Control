@@ -9,7 +9,7 @@ async function addRepo(filePath) {    //copies the file and saves it in apnaGit
     try{
         await fs.mkdir(stagingPath,{recursive:true})
         const fileName=path.basename(filePath)
-        await fs.copyFile(filePath,path.join(stagingPath,fileName))
+        await fs.copyFile(filePath,path.join(stagingPath,fileName))  //to create a copy of inittialised repo
         console.log(`File ${fileName} added to staging area`)
     }catch(err){
         console.log("Error",err)

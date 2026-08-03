@@ -8,6 +8,7 @@ const {commitRepo} = require("./controller/commit.js")
 const {pushRepo} = require("./controller/push.js")
 
 yargs(hideBin(process.argv))
+.command('start',"Starts a new server",{},startServer)
 .command('init',"Initiliase a new repository",{},initRepo)
 .command("add <file>","Add a new file in repository",(yargs)=>{
     yargs.positional("file",{
@@ -24,7 +25,9 @@ yargs(hideBin(process.argv))
         describe:"Revert a file from staging area",
         type:"string",
     });
-},revertRepo)
+},(argv)=>{
+    revertRepo(argv.commitId)
+})
 .command("commit <message>","File is commited in a repository",(yargs)=>{
     yargs.positional("file",{
         describe:"commit a file from staging area",
@@ -35,3 +38,6 @@ yargs(hideBin(process.argv))
 })
 .demandCommand(1,"You need atleast one cmd").help().argv
 
+function startServer(){
+    console.log("start server called")
+}

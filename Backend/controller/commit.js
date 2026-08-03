@@ -31,6 +31,6 @@ async function commitRepo(message) {
 module.exports={commitRepo}
 
 // 1. Take everything from the staging folder.
-// 2. Create a new folder for the commit.
+// 2. Create a new folder for the commit if not exist.
 // 3. Copy all staged files into that folder.
 // 4. Store commit metadata (message + date).
