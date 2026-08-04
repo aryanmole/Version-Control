@@ -14,6 +14,7 @@ const {pullRepo} = require("./controller/pull.js")
 const {revertRepo} = require("./controller/revert.js")
 const {commitRepo} = require("./controller/commit.js")
 const {pushRepo} = require("./controller/push.js")
+const mainRouter = require("./routes/main.router.js")
 
 dotenv.config()
 
@@ -62,9 +63,7 @@ function startServer(){
 
     app.use(cors({origin:"*"}))
 
-    app.get("/",(req,res)=>{
-        res.send("Welcome!")
-    })
+    app.use("/",mainRouter)
 
     let user="test"
     const httpServer=http.createServer(app) //used to handle http req
