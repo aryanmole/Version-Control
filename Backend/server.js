@@ -15,6 +15,7 @@ const {revertRepo} = require("./controller/revert.js")
 const {commitRepo} = require("./controller/commit.js")
 const {pushRepo} = require("./controller/push.js")
 const mainRouter = require("./routes/main.router.js")
+const repoRouter=require("./routes/repo.router.js")
 
 dotenv.config()
 
