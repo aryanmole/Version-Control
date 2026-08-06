@@ -53,13 +53,37 @@ async function signin(req,res){
      }
 }
 
+async function login(req,res){
+     const {email,password} = req.body
+     try{
+          await connectClient();
+          const db=client.db("githubClone")
+          const usersCollection = db.collection("users")
+           const user = await usersCollection.findOne({email})
+          if(!user){
+               return res.status(400).json({message:"invalid credentials"})
+          }
+
+          const isMatch = await bcrypt.compare(password,user.password)
+
+          if(!isMatch){
+              return res.status(400).json({message:"invalid credentials"})
+          }
+           
+          const token=jwt.sign({id:user._id},process.env.JWT_SECRET_KEY,{expiresIn:"1h"})
+          
+          res.json({token,userId:user._id})
+     }catch(err){
+          console.log("Error in login=",err.message)
+          res.status(500).json({message:"Server error"})
+     }
+}
+
+
 const getAllUsers=(req,res)=>{
     res.send("All users fetched")
 }
 
-const login=(req,res)=>{
-     res.send("users loggedin successfully")
-}
 
 
 
