@@ -2,6 +2,7 @@ const jwt = require("jsonwebtoken")
 const bcrypt= require("bcrypt")
 const {MongoClient} = require("mongodb")
 const dotenv = require("dotenv")
+var ObjectId=require("mongodb").ObjectId
 
 dotenv.config()
 const uri=process.env.MONGODB_URI
@@ -80,22 +81,50 @@ async function login(req,res){
 }
 
 
-const getAllUsers=(req,res)=>{
-    res.send("All users fetched")
+async function getAllUsers(req,res){
+   try{
+     await connectClient();
+     const db=client.db("githubClone")
+     const usersCollection = db.collection("users")
+
+     const user= await usersCollection.find({}).toArray();  //.toArray() is a method that converts a MongoDB Cursor into a JavaScript array.
+     res.json(user)
+   }catch(err){
+          console.log("Error in login=",err.message)
+          res.status(500).json({message:"Server error"})
+     }
 }
 
 
 
 
-const getProfile=(req,res)=>{
-     res.send("users getProfile")
+async function getProfile(req,res){
+    const currentId=req.params.id;
+     try{
+          await connectClient();
+          const db=client.db("githubClone")
+          const usersCollection = db.collection("users")
+          
+          const user=await usersCollection.findOne({
+               _id: new ObjectId(currentId)
+          })
+          if(!user){
+               return res.status(400).json({message:"invalid credentials"})
+          }
+
+          res.json(user)
+     
+     }catch(err){
+          console.log("Error in login=",err.message)
+          res.status(500).json({message:"Server error"})
+     }
 }
 
-const updateProfile=(req,res)=>{
+async function updateProfile(req,res){
      res.send("users updateProfile")
 }
 
-const deleteProfile=(req,res)=>{
+async function deleteProfile(req,res){
      res.send("users deleteProfile")
 }
 

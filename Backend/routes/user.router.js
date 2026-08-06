@@ -6,7 +6,7 @@ const userRouter= express.Router()
 userRouter.get("/allUser",userController.getAllUsers);
 userRouter.post("/login",userController.login);
 userRouter.post("/signin",userController.signin);
-userRouter.get("/getProfile",userController.getProfile);
+userRouter.get("/getProfile/:id",userController.getProfile);
 userRouter.put("/updateProfile",userController.updateProfile);
 userRouter.delete("/deleteProfile",userController.deleteProfile);
 
