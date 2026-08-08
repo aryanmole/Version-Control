@@ -1,6 +1,6 @@
 const jwt = require("jsonwebtoken")
 const bcrypt= require("bcrypt")
-const {MongoClient} = require("mongodb")
+const {MongoClient, ReturnDocument} = require("mongodb")
 const dotenv = require("dotenv")
 var ObjectId=require("mongodb").ObjectId
 
@@ -109,10 +109,10 @@ async function getProfile(req,res){
                _id: new ObjectId(currentId)
           })
           if(!user){
-               return res.status(400).json({message:"invalid credentials"})
+               return res.status(404).json({message:"invalid credentials"})
           }
 
-          res.json(user)
+          res.send(user)
      
      }catch(err){
           console.log("Error in login=",err.message)
@@ -120,12 +120,86 @@ async function getProfile(req,res){
      }
 }
 
-async function updateProfile(req,res){
-     res.send("users updateProfile")
+async function updateProfile(req, res) {
+    const currentId = req.params.id;
+    const { email, password } = req.body;
+
+    try {
+        let updateField = {};
+
+        if (email) {
+            updateField.email = email;
+        }
+
+        if (password) {
+            const salt = await bcrypt.genSalt(10);
+            const hashedPassword = await bcrypt.hash(password, salt);
+            updateField.password = hashedPassword;
+        }
+
+        await connectClient();
+
+        const db = client.db("githubClone");
+        const usersCollection = db.collection("users");
+
+        console.log("ID received:", currentId);
+          console.log("ObjectId:", new ObjectId(currentId));
+          console.log("Update:", updateField);
+
+        const result = await usersCollection.findOneAndUpdate(
+            {
+                _id: new ObjectId(currentId)
+            },
+            {
+                $set: updateField
+            },
+            {
+                returnDocument: "after"
+            }
+        );
+
+        console.log("Result:", result);
+
+        if (!result) {
+            return res.status(404).json({
+                message: "user not found"
+            });
+        }
+
+        res.send(result);
+
+    } catch (err) {
+        console.log("Error in updateProfile =", err.message);
+
+        res.status(500).json({
+            message: "Server error"
+        });
+    }
 }
 
 async function deleteProfile(req,res){
-     res.send("users deleteProfile")
+     const currentId=req.params.id;
+
+     try{
+          await connectClient();
+          const db=client.db("githubClone")
+          const usersCollection = db.collection("users")
+
+          const result=await usersCollection.deleteOne({
+               _id: new ObjectId(currentId)
+          })
+
+          if(result.deletedCount===0){
+               return res.status(404).json({message:"user not found"})
+          }
+
+          res.json({message:"user profile deleted"})
+
+     }catch(err){
+          console.log("Error in login=",err.message)
+          res.status(500).json({message:"Server error"})
+     }
+
 }
 
 module.exports={deleteProfile,updateProfile,getProfile,signin,login,getAllUsers}
