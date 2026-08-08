@@ -19,7 +19,7 @@ const RepositorySchema = new Schema({
         type:Boolean
     },
     owner:{
-        type:Schema.Types.ObjectId,
+        type:Schema.Types.ObjectId, //used to create relationship
         ref:"User",
         required:true
     },
@@ -32,4 +32,4 @@ const RepositorySchema = new Schema({
 })
 
 const Repository = mongoose.model("Repository",RepositorySchema)
-export default Repository
+module.exports = Repository

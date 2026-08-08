@@ -121,17 +121,17 @@ async function getProfile(req,res){
 }
 
 async function updateProfile(req, res) {
-    const currentId = req.params.id;
+    const currentId = req.params.id;   //get id from url
     const { email, password } = req.body;
 
     try {
         let updateField = {};
 
-        if (email) {
+        if (email) {//if want to change email 
             updateField.email = email;
         }
 
-        if (password) {
+        if (password) {//if wan to change password 
             const salt = await bcrypt.genSalt(10);
             const hashedPassword = await bcrypt.hash(password, salt);
             updateField.password = hashedPassword;
@@ -142,23 +142,18 @@ async function updateProfile(req, res) {
         const db = client.db("githubClone");
         const usersCollection = db.collection("users");
 
-        console.log("ID received:", currentId);
-          console.log("ObjectId:", new ObjectId(currentId));
-          console.log("Update:", updateField);
-
         const result = await usersCollection.findOneAndUpdate(
             {
                 _id: new ObjectId(currentId)
             },
             {
-                $set: updateField
+                $set: updateField  //setting new password
             },
             {
-                returnDocument: "after"
+                returnDocument: "after"  //used to save after document(new docs)
             }
         );
 
-        console.log("Result:", result);
 
         if (!result) {
             return res.status(404).json({
