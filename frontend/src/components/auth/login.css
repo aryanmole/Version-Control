@@ -1,0 +1,215 @@
+
+.login-page {
+  min-height: 100vh;
+  width: 100%;
+  background-color: #0d1117;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-top: 32px;
+  box-sizing: border-box;
+}
+
+
+/* GitHub Logo */
+
+.github-logo {
+  width: 48px;
+  height: 48px;
+  margin-bottom: 24px;
+}
+
+
+/* Heading */
+
+.login-heading {
+  color: #f0f6fc !important;
+  font-size: 24px !important;
+  font-weight: 400 !important;
+
+  margin-bottom: 24px !important;
+}
+
+
+/* Login Card */
+
+.login-card {
+  width: 100%;
+  max-width: 308px;
+
+  padding: 20px;
+
+  background-color: #161b22 !important;
+
+  border: 1px solid #30363d;
+  border-radius: 6px !important;
+
+  box-sizing: border-box;
+}
+
+
+/* Form */
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* Labels */
+
+.login-label {
+  display: block;
+
+  color: #f0f6fc !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+
+  margin-bottom: 8px !important;
+}
+
+
+/* Password Header */
+
+.password-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  margin-bottom: 8px;
+}
+
+
+.password-label {
+  margin-bottom: 0 !important;
+}
+
+
+/* Forgot Password */
+
+.forgot-password {
+  color: #4493f8 !important;
+  font-size: 12px !important;
+}
+
+
+/* MUI TextField */
+
+.login-input .MuiOutlinedInput-root {
+  color: #f0f6fc;
+  background-color: #0d1117;
+
+  border-radius: 6px;
+}
+
+
+/* Input Border */
+
+.login-input .MuiOutlinedInput-notchedOutline {
+  border-color: #30363d;
+}
+
+
+/* Input Hover */
+
+.login-input
+.MuiOutlinedInput-root:hover
+.MuiOutlinedInput-notchedOutline {
+  border-color: #8b949e;
+}
+
+
+/* Input Focus */
+
+.login-input
+.MuiOutlinedInput-root.Mui-focused
+.MuiOutlinedInput-notchedOutline {
+  border-color: #1f6feb;
+  border-width: 1px;
+}
+
+
+/* Login Button */
+
+.login-button {
+  margin-top: 4px !important;
+
+  padding: 6px 16px !important;
+
+  background-color: #238636 !important;
+
+  color: white !important;
+
+  border-radius: 6px !important;
+
+  box-shadow: none !important;
+
+  text-transform: none !important;
+
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+
+/* Button Hover */
+
+.login-button:hover {
+  background-color: #2ea043 !important;
+  box-shadow: none !important;
+}
+
+
+/* Disabled Button */
+
+.login-button.Mui-disabled {
+  background-color: #238636 !important;
+  opacity: 0.6;
+}
+
+
+/* Loading Spinner */
+
+.loading-spinner {
+  color: white !important;
+}
+
+
+/* Signup Box */
+
+.signup-link-box {
+  width: 100%;
+  max-width: 308px;
+
+  margin-top: 16px;
+
+  padding: 16px;
+
+  border: 1px solid #30363d;
+
+  border-radius: 6px;
+
+  box-sizing: border-box;
+
+  text-align: center;
+}
+
+
+/* Signup Text */
+
+.signup-text {
+  color: #f0f6fc !important;
+  font-size: 14px !important;
+}
+
+
+/* Signup Link */
+
+.signup-link {
+  color: #4493f8 !important;
+  font-size: 14px !important;
+}
+
