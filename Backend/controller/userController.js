@@ -46,7 +46,7 @@ async function signin(req,res){
           
           const token= jwt.sign({id:result.insertedId},process.env.JWT_SECRET_KEY,{expiresIn:"1h"})
 
-          res.json({token})
+          res.json({token,userId:result.insertId})
 
      }catch(err){
           console.log("Error = ",err.message)

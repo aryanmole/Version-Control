@@ -1,0 +1,177 @@
+/* =========================
+   Profile Page Layout
+========================= */
+
+.profile-page-wrapper,
+.profile-page-wrapper h3,
+.profile-page-wrapper p {
+  color: #f0f6fc;
+}
+
+.profile-page-wrapper {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  background: #0d1117;
+  color: #f0f6fc;
+  box-sizing: border-box;
+}
+
+/* =========================
+   Profile Sidebar Section
+========================= */
+
+.user-profile-section {
+  width: 280px;
+  min-width: 280px;
+  padding: 45px 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  border-right: 1px solid #30363d;
+}
+
+/* Username Container */
+
+.name {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.name h3 {
+  margin: 0;
+  color: #f0f6fc;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+/* Followers Container */
+
+.follower {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  color: #8b949e;
+}
+
+.follower p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.follower p:hover {
+  color: #58a6ff;
+  cursor: pointer;
+}
+
+/* =========================
+   Repository Content Section
+========================= */
+
+.user-repo-section {
+  flex: 1;
+  margin: 0;
+  padding: 40px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 20px;
+  box-sizing: border-box;
+}
+
+.repo-card-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px;
+  box-sizing: border-box;
+}
+
+.repo {
+  width: 400px;
+  min-height: 210px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-sizing: border-box;
+  background: #161b22;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.repo:hover {
+  transform: translateY(-3px);
+  border-color: #58a6ff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+}
+
+.repo-name {
+  margin: 0;
+  color: #58a6ff;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.repo-name:hover {
+  text-decoration: underline;
+}
+
+.description {
+  margin: 12px 0;
+  color: #8b949e;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* =========================
+   Responsive Breakpoints
+========================= */
+
+@media screen and (max-width: 750px) {
+  .profile-page-wrapper {
+    flex-direction: column;
+  }
+
+  .user-profile-section {
+    width: 100%;
+    min-width: 100%;
+    padding: 30px 20px;
+    border-right: none;
+    border-bottom: 1px solid #30363d;
+  }
+
+  .follower {
+    max-width: 280px;
+  }
+
+  .repo-card-wrapper {
+    padding: 25px 15px;
+  }
+
+  .repo {
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 570px) {
+  .user-profile-section {
+    margin: 0;
+  }
+
+  .name h3 {
+    font-size: 20px;
+  }
+}

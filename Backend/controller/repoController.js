@@ -72,9 +72,9 @@ async function fetchRepositoryByName(req,res){
      }}
 
 async function fetchRepositoriesForCurrentUser(req,res){
-  const { user }= req.params
+  const { userId }= req.params
     try{
-        const repositories = await Repository.find({owner:user}).populate("owner").populate("issues");
+        const repositories = await Repository.find({owner:userId}).populate("owner").populate("issues");
 
         if(!repositories || repositories.length===0){
             res.status(404).json({error:"user repo not found"})

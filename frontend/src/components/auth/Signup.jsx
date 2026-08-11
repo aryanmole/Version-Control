@@ -20,13 +20,14 @@ const Signup = () => {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
-
+    const [error, setError] = useState("");
   const { setCurrentUser } = useAuth();
 
   const handleSignup = async (e) => {
     e.preventDefault();
 
     try {
+         setError("");
       setLoading(true);
 
       const res = await axios.post("http://localhost:3000/signin", {
@@ -43,7 +44,7 @@ const Signup = () => {
       window.location.href = "/";
     } catch (err) {
       console.error(err);
-      alert("Signup Failed!");
+      setError("user already exist")
     } finally {
       setLoading(false);
     }
@@ -144,6 +145,18 @@ const Signup = () => {
           </Button>
         </Box>
       </Paper>
+
+      {error && (
+                  <Typography
+                      sx={{
+                          color: "#f85149",
+                          fontSize: "13px",
+                          marginTop: "4px",
+                          }}
+                      >
+                      {error}
+                      </Typography>
+                      )}
 
       {/* Login Box */}
       <Box className="login-link-box">

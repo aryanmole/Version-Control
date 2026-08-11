@@ -2,6 +2,7 @@ const mongoose=require("mongoose")
 const {Schema} = mongoose
 
 const IssueSchema= new Schema({
+    timetsamp:true,
     title:{
         type:String,
         required:true

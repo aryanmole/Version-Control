@@ -19,6 +19,7 @@ const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   const { setCurrentUser } = useAuth();
 
@@ -26,6 +27,7 @@ const Login = () => {
     e.preventDefault();
 
     try {
+        setError("");
       setLoading(true);
 
       const res = await axios.post("http://localhost:3000/login", {
@@ -41,7 +43,7 @@ const Login = () => {
       window.location.href = "/";
     } catch (err) {
       console.error(err);
-      alert("Login Failed!");
+      setError("Invalid email or password");
     } finally {
       setLoading(false);
     }
@@ -124,6 +126,17 @@ const Login = () => {
               className="login-input"
             />
           </Box>
+          {error && (
+            <Typography
+                sx={{
+                    color: "#f85149",
+                    fontSize: "13px",
+                    marginTop: "4px",
+                    }}
+                >
+                {error}
+                </Typography>
+                )}
 
           {/* Login Button */}
           <Button
